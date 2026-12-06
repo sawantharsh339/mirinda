@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char L[20][10], R[20][10], name[20][10], op[20];
+    char a[10], b[10], c[10], o;
+    int n, k = 0, i, j;
+
+    printf("Number of statements: ");
+    scanf("%d", &n);
+    printf("Enter statements like  t1 = a + b\n");
+
+    for (i = 0; i < n; i++) {
+        scanf("%s = %s %c %s", c, a, &o, b);
+
+        for (j = 0; j < k; j++)
+            if (op[j] == o && !strcmp(L[j], a) && !strcmp(R[j], b))
+                break;
+
+        if (j == k) {                       // new node
+            op[k] = o;
+            strcpy(L[k], a);
+            strcpy(R[k], b);
+            strcpy(name[k], c);
+            k++;
+        } else                              // already exists
+            printf("%s reuses node of %s\n", c, name[j]);
+    }
+
+    printf("\nDAG nodes:\n");
+    for (i = 0; i < k; i++)
+        printf("Node %d: %s = %s %c %s\n", i + 1, name[i], L[i], op[i], R[i]);
+
+    return 0;
+}

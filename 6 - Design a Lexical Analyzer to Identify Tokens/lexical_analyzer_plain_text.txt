@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+char *keywords[] = {"int", "float", "char", "if", "else", "while", "for", "return", "void"};
+
+int isKeyword(char *s) {
+    for (int i = 0; i < 9; i++) {
+        if (strcmp(s, keywords[i]) == 0)
+            return 1;
+    }
+    return 0;
+}
+
+int main() {
+    char in[100], tok[50];
+    int i = 0, j;
+
+    printf("Enter a source statement:\n");
+    fgets(in, sizeof(in), stdin);
+
+    while (in[i]) {
+        if (isalpha(in[i])) {
+            j = 0;
+            while (isalnum(in[i])) {
+                tok[j++] = in[i++];
+            }
+            tok[j] = '\0';
+            printf("%s\t: %s\n", tok, isKeyword(tok) ? "Keyword" : "Identifier");
+        }
+        else if (isdigit(in[i])) {
+            j = 0;
+            while (isdigit(in[i])) {
+                tok[j++] = in[i++];
+            }
+            tok[j] = '\0';
+            printf("%s\t: Literal\n", tok);
+        }
+        else if (strchr("+-*/=%", in[i])) {
+            printf("%c\t: Operator\n", in[i++]);
+        }
+        else if (strchr("(){}[],;", in[i])) {
+            printf("%c\t: Special Symbol\n", in[i++]);
+        }
+        else {
+            i++;
+        }
+    }
+    return 0;
+}

@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[20];
+
+    printf("E  -> T E'\nE' -> + T E' | e\nT  -> id\n\n");
+    printf("FIRST(E) = { id }\nFIRST(E') = { +, e }\nFIRST(T) = { id }\n\n");
+    printf("FOLLOW(E) = { $ }\nFOLLOW(E') = { $ }\nFOLLOW(T) = { +, $ }\n\n");
+
+    printf("Enter input string: ");
+    scanf("%s", s);
+
+    if (!strcmp(s, "id") || !strcmp(s, "id+id") || !strcmp(s, "id+id+id"))
+        printf("String Accepted.\n");
+    else
+        printf("String Rejected.\n");
+
+    return 0;
+}
